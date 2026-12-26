@@ -26,7 +26,7 @@ import java.io.FileOutputStream;
 
 public class MainActivity extends AppCompatActivity {
     private static final String APP_URL = "https://valyriancipher.github.io/room/";
-    private static final int REQ_CAMERA = 1001;
+    private static final int REQ_AUDIO = 1001;
 
     private WebView webView;
     private PermissionRequest pendingWebPermission;
@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                if (url.startsWith("https://valyriancipher.github.io/cam")) return false;
+                if (url.startsWith("https://valyriancipher.github.io/room")) return false;
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                 return true;
             }
@@ -60,15 +60,15 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onPermissionRequest(final PermissionRequest request) {
                 runOnUiThread(() -> {
-                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA)
+                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO)
                             == PackageManager.PERMISSION_GRANTED) {
                         request.grant(request.getResources());
                     } else {
                         pendingWebPermission = request;
                         ActivityCompat.requestPermissions(
                                 MainActivity.this,
-                                new String[]{Manifest.permission.CAMERA},
-                                REQ_CAMERA
+                                new String[]{Manifest.permission.RECORD_AUDIO},
+                                REQ_AUDIO
                         );
                     }
                 });
@@ -88,9 +88,9 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                 != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA}, REQ_CAMERA);
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO);
         }
         webView.loadUrl(APP_URL);
     }
@@ -120,7 +120,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == REQ_CAMERA && pendingWebPermission != null) {
+        if (requestCode == REQ_AUDIO && pendingWebPermission != null) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 pendingWebPermission.grant(pendingWebPermission.getResources());
             } else {
